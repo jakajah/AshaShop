@@ -1,46 +1,57 @@
+/* Aturan Dasar untuk Ponsel (Mobile-first) */
 .about-us {
   display: flex;
-  flex-direction: column;
-  justify-content: space-around;
-  height: 100vh;
-  padding-top: var(--spacing-20);
+  flex-direction: column; /* Menumpuk elemen secara vertikal */
+  align-items: center; /* Menempatkan elemen di tengah secara horizontal */
+  justify-content: center; /* Menempatkan elemen di tengah secara vertikal */
+  padding: var(--spacing-20);
+  height: auto; /* Menggunakan 'auto' agar tinggi menyesuaikan konten */
+}
+
+.about-us .desc-about {
+  /* Tidak perlu flex: 1 di sini untuk ponsel */
+  margin-bottom: 2rem; /* Memberi jarak antara teks dan gambar */
+  text-align: center; /* Merapikan teks di tengah */
 }
 
 .about-us .desc-about button {
-  display: none;
-}
-
-.about-us .desc-about p {
-  margin-top: var(--spacing-20);
-  line-height: 1.5;
-  letter-spacing: 1px;
-  font-size: var(--body-text);
-  width: 95%;
+  display: none; /* Tombol disembunyikan di ponsel */
 }
 
 .image-about {
-  position: relative;
+  width: 90%; /* Mengatur lebar gambar agar tidak terlalu besar */
+  /* Tidak perlu 'position: relative' di sini karena tidak ada tumpang tindih */
 }
 
+.image-about img {
+  width: 100%; /* Gambar akan mengisi penuh lebar container-nya */
+  height: auto;
+  display: block;
+}
+
+/* --- Perbaikan untuk Desktop --- */
 @media (min-width: 48rem) {
   .about-us {
-    flex-direction: row;
-    justify-content: center;
-    align-content: center;
+    flex-direction: row; /* Menempatkan elemen bersebelahan secara horizontal */
+    justify-content: space-around;
+    align-items: center;
     padding-top: var(--spacing-80);
+    height: 100vh; /* Bisa kembali ke 100vh jika diinginkan */
   }
 
   .about-us .desc-about {
-    flex: 1;
+    flex: 1; /* Memberikan ruang yang sama antara teks dan gambar */
+    padding-right: 2rem;
+    text-align: left; /* Mengembalikan teks ke rata kiri */
+    margin-bottom: 0;
   }
 
   .image-about {
-    flex: 1;
-    width: 50%;
-    padding-top: 5rem;
+    flex: 1; /* Memberikan ruang yang sama */
+    width: 50%; /* Mempertahankan lebar relatif */
   }
 
   .about-us .desc-about button {
-    display: inline-block;
+    display: inline-block; /* Tombol dimunculkan kembali di desktop */
   }
 }
